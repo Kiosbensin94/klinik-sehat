@@ -18,12 +18,11 @@ import { trustedHtml } from "../runtime/trusted-types.js";
  */
 class BridgeActions {
   /**
-   * The sites allowed to call this read, as exact origins with the port: the pharmacy
-   * site, served on localhost:8081 for local checks. Before hosting, replace this with
-   * the pharmacy's live origin.
+   * The sites allowed to call this read, as exact origins: the pharmacy
+   * site, served on https://apotek-sehat-53dg.netlify.app.
    */
   static CALLERS = [
-    "http://localhost:8081",
+    "https://apotek-sehat-53dg.netlify.app",
   ];
 
   /**

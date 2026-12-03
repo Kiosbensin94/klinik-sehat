@@ -9,9 +9,9 @@
 # Share text through commondefs.replacement_strings and {placeholder} instead.
 # A replacement string must not contain another {placeholder}: the browser expands once.
 #
-# The partner URL below works only on this machine. Before hosting, put the pharmacy's
-# https network URL here and in "tools", and its origin in allowed_peers, then build
-# again. The tool name comes from the URL's path, so change the "How to work" line if
+# The partner URL below is the pharmacy's live https network URL (hosted on Netlify).
+# Its origin is in allowed_peers. Rebuild after any change.
+# The tool name comes from the URL's path, so change the "How to work" line if
 # the build then warns about it.
 {
     "metadata": {
@@ -43,7 +43,7 @@
     # Partner sites only. The name the consent card shows for each partner network,
     # keyed by the exact URL in the calling agent's "tools".
     "link_labels": {
-        "http://localhost:8081/apotek_sehat": "Apotek Sehat"
+        "https://apotek-sehat-53dg.netlify.app/apotek_sehat": "Apotek Sehat"
     },
 
     "commondefs": {
@@ -117,7 +117,7 @@ How to work:
 """,
             # Partner sites only: each partner's exact network URL, as in link_labels.
             "tools": [
-                "http://localhost:8081/apotek_sehat"
+                "https://apotek-sehat-53dg.netlify.app/apotek_sehat"
             ]
         }
     ]

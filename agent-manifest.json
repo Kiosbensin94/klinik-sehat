@@ -20,7 +20,7 @@
         "reason": "This is a static bundle; a public MCP facade requires an application host."
     },
     "allowed_peers": [
-        "http://localhost:8081"
+        "https://apotek-sehat-53dg.netlify.app"
     ],
     "brand": "Klinik Sehat Assistant",
     "deployment": {

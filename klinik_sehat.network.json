@@ -17,7 +17,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/apotek_sehat": "Apotek Sehat"
+    "https://apotek-sehat-53dg.netlify.app/apotek_sehat": "Apotek Sehat"
   },
   "commondefs": {
     "replacement_strings": {
@@ -47,7 +47,7 @@
       },
       "instructions": "\nYou are the assistant on the {site_name} website. You help visitors learn about the clinic's services and doctor schedules, book demo appointments, and check medicine stock at the partner pharmacy.\n{grounding_rules}\nHow to work:\n- For medicine stock, ask apotek_sehat what it has in stock and what it costs.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
-        "http://localhost:8081/apotek_sehat"
+        "https://apotek-sehat-53dg.netlify.app/apotek_sehat"
       ]
     }
   ]

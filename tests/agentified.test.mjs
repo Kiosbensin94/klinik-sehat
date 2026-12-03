@@ -22,11 +22,11 @@ const IRREVERSIBLE_ACTION = "book_appointment";
 const CANCEL_ACTION = "cancel_appointment";
 const LOOKUP_ACTION = "get_booking";
 const PARTNER_TOOL = "apotek_sehat";
-const PARTNER_URL = "http://localhost:8081/apotek_sehat";
-const PARTNER_ORIGIN = "http://localhost:8081";
+const PARTNER_URL = "https://apotek-sehat-53dg.netlify.app/apotek_sehat";
+const PARTNER_ORIGIN = "https://apotek-sehat-53dg.netlify.app";
 // The page's address in these tests. The DOM stand-in below uses it too: site.js gives
 // its own dialog only to actions from the page's origin.
-const BASE = "http://127.0.0.1:8080";
+const BASE = "https://klinik-sehat-qr2c.netlify.app";
 // Most characters one model call may send: the system prompt and every tool definition.
 // The visitor pays for both on every call (references/network_design.md).
 const CALL_BUDGET = 16000;
@@ -641,7 +641,7 @@ class AgentifiedSiteTest {
     assert.equal(state.pageFacts.visit.links[0].href, "tel:+15550141000");
     assert.match(state.pageFacts.cannot.text, /cannot give medical advice/);
     assert.equal(state.pageFacts.partner.links[0].text, "Apotek Sehat");
-    assert.equal(state.pageFacts.partner.links[0].href, "http://localhost:8081/");
+    assert.equal(state.pageFacts.partner.links[0].href, "https://apotek-sehat-53dg.netlify.app/");
   }
 
   /**
@@ -1077,7 +1077,7 @@ class AgentifiedSiteTest {
     const answer = AssistantMount.consent({
       kind: "network",
       peerLabel: "Apotek Sehat",
-      peerOrigin: "localhost:8081",
+      peerOrigin: "apotek-sehat-53dg.netlify.app",
       requestText: "Is paracetamol in stock?",
     });
     assert.equal(newest.card.getAttribute("role"), "group");
@@ -1109,7 +1109,7 @@ class AgentifiedSiteTest {
       const answer = AssistantMount.consent({
         kind: "network",
         peerLabel: "Apotek Sehat",
-        peerOrigin: "localhost:8081",
+        peerOrigin: "apotek-sehat-53dg.netlify.app",
         requestText: "Is paracetamol in stock?",
       });
       assert.equal(newest.card.getAttribute("role"), "group");
