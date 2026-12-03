@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klinik Sehat — Demo Clinic</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <h1>Klinik Sehat</h1>
+  <p class="tagline">A friendly neighbourhood clinic — see our services and book a demo appointment.</p>
+</header>
+<main>
+  <p id="demo-note" class="demo-note">Demo website with fictional data. No real doctors work here, no real appointments are made, and nothing on this page is medical advice.</p>
+
+  <section aria-labelledby="services-heading">
+    <h2 id="services-heading">Services</h2>
+    <p>Demo fees in US dollars. A booking holds one 30-minute slot.</p>
+    <ul id="services-list" class="card-list"></ul>
+  </section>
+
+  <section aria-labelledby="doctors-heading">
+    <h2 id="doctors-heading">Our doctors</h2>
+    <ul id="doctors-list" class="card-list"></ul>
+  </section>
+
+  <section aria-labelledby="booking-heading">
+    <h2 id="booking-heading">Book an appointment</h2>
+    <p>Bookings open for the next 14 days. A booking is a demo only — no payment is taken.</p>
+    <form id="booking-form">
+      <div class="field">
+        <label for="service-select">Service</label>
+        <select id="service-select" name="serviceId"></select>
+      </div>
+      <div class="field">
+        <label for="doctor-select">Doctor</label>
+        <select id="doctor-select" name="doctorId"></select>
+      </div>
+      <div class="field">
+        <label for="date-input">Date</label>
+        <input id="date-input" name="date" type="date">
+      </div>
+      <div class="field">
+        <label for="time-select">Time</label>
+        <select id="time-select" name="time"></select>
+      </div>
+      <div class="field">
+        <label for="name-input">Your name</label>
+        <input id="name-input" name="name" type="text" maxlength="80" autocomplete="name" placeholder="For example: Maya">
+      </div>
+      <div class="field">
+        <label for="phone-input">Phone (optional)</label>
+        <input id="phone-input" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="For example: +1 555 010 1234">
+      </div>
+      <div class="field">
+        <label for="notes-input">Notes (optional)</label>
+        <input id="notes-input" name="notes" type="text" maxlength="200" placeholder="Anything the clinic should know">
+      </div>
+      <button type="submit">Book appointment</button>
+    </form>
+    <p id="booking-message" role="status"></p>
+    <div id="booking-result" class="result" hidden></div>
+  </section>
+
+  <section aria-labelledby="bookings-heading">
+    <h2 id="bookings-heading">Your bookings in this tab</h2>
+    <ul id="bookings-list" class="card-list"></ul>
+    <form id="cancel-form">
+      <div class="field">
+        <label for="cancel-code">Cancel a booking by its code</label>
+        <input id="cancel-code" name="code" type="text" maxlength="20" placeholder="For example: KS-0001">
+      </div>
+      <button type="submit">Cancel booking</button>
+    </form>
+    <p id="cancel-message" role="status"></p>
+  </section>
+
+  <section aria-labelledby="visit-heading">
+    <h2 id="visit-heading">Visit us</h2>
+    <p id="opening-hours">Open Monday to Saturday 09:00–16:00, Sunday closed.</p>
+    <p id="visit-note">Visit us at 8 Health Street, Meadow Town. Call <a href="tel:+15550141000">+1 (555) 014-1000</a> for opening hours and general questions.</p>
+    <p id="cannot-note">This clinic cannot give medical advice, a diagnosis, a dosage or a treatment recommendation by chat or phone, and it cannot prescribe medicine. For health concerns, see a doctor in person.</p>
+    <p id="partner-note">Need medicine after your visit? Our partner pharmacy <a href="http://localhost:8081/">Apotek Sehat</a> can check stock for you.</p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Klinik Sehat</h2>
+    <p>I can answer questions about services and doctor schedules, book a demo appointment for you, and ask our partner pharmacy about medicine stock.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Klinik Sehat is a fictional demo clinic built for the Cognizant Open Agentic Web Challenge. All services, doctors, schedules, fees and contact details are invented for the demo.</p>
+</footer>
+</body>
+</html>

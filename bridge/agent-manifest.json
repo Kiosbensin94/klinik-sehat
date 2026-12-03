@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "klinik_sehat"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,83 @@
+{
+    "actions": {
+        "agentTools": [
+            "get_clinic_state",
+            "get_slots",
+            "save_booking_draft",
+            "book_appointment",
+            "cancel_appointment",
+            "get_booking"
+        ],
+        "bridge": "./bridge/action-bridge.html",
+        "module": "./site-actions.js",
+        "version": 1
+    },
+    "agent_mcp": {
+        "available": false,
+        "front_man": "klinik_assistant",
+        "network": "klinik_sehat",
+        "protocol": "nsdeploy-agent-mcp/v1",
+        "reason": "This is a static bundle; a public MCP facade requires an application host."
+    },
+    "allowed_peers": [
+        "http://localhost:8081"
+    ],
+    "brand": "Klinik Sehat Assistant",
+    "deployment": {
+        "browser_mock": false,
+        "direct_byok": true,
+        "direct_mcp_requires_cors": true,
+        "mode": "static",
+        "public_mcp_facade": false,
+        "self_contained_runtime": true
+    },
+    "linking": {
+        "exports": [
+            {
+                "aliases": [
+                    "klinik_sehat",
+                    "klinik_assistant"
+                ],
+                "front_man": "klinik_assistant",
+                "network": "klinik_sehat",
+                "url": "klinik_sehat"
+            }
+        ],
+        "imports": [],
+        "link_updates": {
+            "mode": "browser-local"
+        },
+        "protocol": "nsdeploy-link/v1"
+    },
+    "llm_router": {
+        "base_url": "https://api.otari.ai/api/v1",
+        "byok_router": "https://api.otari.ai/api/v1",
+        "mock": false
+    },
+    "networks": [
+        {
+            "description": "Ask Klinik Sehat about services, doctor schedules and demo appointments.",
+            "front_man": "klinik_assistant",
+            "hocon": "./klinik_sehat.network.json",
+            "name": "klinik_sehat",
+            "sample_queries": [
+                "What services does Klinik Sehat offer, and when is it open?",
+                "Which doctors work on Saturday?",
+                "Book a general check-up with Dr. Anita Rahma next Monday at 09:30 for Maya.",
+                "Is paracetamol in stock at the pharmacy?",
+                "Can you prescribe medicine for my headache?"
+            ],
+            "tags": [
+                "agentified-website"
+            ]
+        }
+    ],
+    "peer_policy": {
+        "deny_origins": [],
+        "mode": "closed",
+        "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+    },
+    "theme": {
+        "primary": "#0e7490"
+    }
+}

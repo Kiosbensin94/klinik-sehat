@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "klinik_sehat",
+        "klinik_assistant"
+      ],
+      "front_man": "klinik_assistant",
+      "network": "klinik_sehat",
+      "url": "klinik_sehat"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
