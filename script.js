@@ -952,6 +952,12 @@ export class App {
       App.element("p", `${booking.day} at ${booking.time} — ${booking.fee}`),
       App.element("p", `Booked for ${booking.name} — ${booking.status}`),
     ];
+    // After a booking, point the visitor at the second partner call: the assistant
+    // can ask the pharmacy whether a medicine they name is in stock for pickup
+    // after the visit. A cancellation gets no such tip.
+    if (heading === "Booked.") {
+      lines.push(App.element("p", "Tip: ask the assistant to check a medicine at Apotek Sehat for pickup after your visit."));
+    }
     this.bookingResult.replaceChildren(...lines);
     this.bookingResult.hidden = false;
   }

@@ -478,6 +478,12 @@ class AgentifiedSiteTest {
     assert.ok(instructions.includes("Do not ask the visitor to confirm an irreversible action"));
     // The agent must decline medical advice instead of improvising it.
     assert.ok(instructions.includes("cannot give medical advice"));
+    // The second partner call: after a booking, offer to check a medicine the
+    // visitor names at the pharmacy, for pickup after the visit.
+    assert.ok(instructions.includes("After a booking is confirmed"));
+    assert.ok(instructions.includes("for pickup after the visit"));
+    assert.ok(instructions.includes("Never suggest which medicine the visitor should take"));
+    assert.ok(loaded.config.metadata.sample_queries.includes("I just booked a check-up — can you check if vitamin D is in stock at the pharmacy for after my visit?"));
     // A partner network gets the reads its site's bridge shares, so the old peer rules,
     // which told it that it had no tools, are gone.
     assert.ok(!instructions.includes("When you have no website_* tools"), "Delete {peer_rules}: the template no longer has it.");
@@ -1236,6 +1242,31 @@ class AgentifiedSiteTest {
   }
 
   /**
+   * After a booking, the result panel offers the second partner call — a pharmacy
+   * stock check for pickup after the visit. A cancellation offers no such tip.
+   */
+  static async testBookingResultOffersPharmacyCheck() {
+    const registry = await AgentifiedSiteTest.registry();
+    const before = await AgentifiedSiteTest.readState(registry);
+    const args = AgentifiedSiteTest.bookingArguments(before, "10:30");
+    const booked = App.page.bookAppointment(args);
+    assert.equal(booked.ok, true, booked.reason);
+    // The page's own form shows the receipt through showBookingResult.
+    App.page.showBookingResult(booked.booking, "Booked.");
+    const result = document.getElementById("booking-result");
+    assert.equal(result.hidden, false);
+    const text = result.children.map((child) => child.textContent).join(" ");
+    assert.match(text, /Apotek Sehat/);
+    assert.match(text, /pickup after your visit/);
+    // A cancellation shows the receipt without the pharmacy tip.
+    const cancelled = App.page.cancelAppointment({ code: booked.booking.code });
+    assert.equal(cancelled.ok, true, cancelled.reason);
+    App.page.showBookingResult(cancelled.booking, "Cancelled.");
+    const afterCancel = document.getElementById("booking-result").children.map((child) => child.textContent).join(" ");
+    assert.ok(!afterCancel.includes("Apotek Sehat"), "A cancellation must not offer the pharmacy check.");
+  }
+
+  /**
    * An approved booking call succeeds from the arranged state and stores the same
    * record as the page's own form.
    */
@@ -1311,5 +1342,6 @@ test("a visitor typing in the page's form keeps focus when a consent card appear
 test("the page's booking rules refuse bad input", AgentifiedSiteTest.testPageBookingRulesRefuseBadInput);
 test("the booking look-up needs both the code and the name", AgentifiedSiteTest.testBookingLookup);
 test("cancelling through the tool stores the cancellation", AgentifiedSiteTest.testCancelFlow);
+test("after a booking, the result panel offers the pharmacy check for pickup after the visit", AgentifiedSiteTest.testBookingResultOffersPharmacyCheck);
 // This one changes the page for good, so it runs last.
 test("an approved irreversible call stores the record", AgentifiedSiteTest.testApprovedIrreversibleCall);

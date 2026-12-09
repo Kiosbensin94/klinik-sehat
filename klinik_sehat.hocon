@@ -15,12 +15,13 @@
 # the build then warns about it.
 {
     "metadata": {
-        "description": "Ask about Klinik Sehat's services and doctor schedules, book a demo appointment, and check medicine stock at the partner pharmacy.",
+        "description": "Ask about Klinik Sehat's services and doctor schedules, book a demo appointment, and check medicine stock at the partner pharmacy — including after you book, for pickup after your visit.",
         "sample_queries": [
             "What services does Klinik Sehat offer, and when is it open?",
             "Which doctors work on Saturday?",
             "Book a general check-up with Dr. Anita Rahma next Monday at 09:30 for Maya.",
             "Is paracetamol in stock at the pharmacy?",
+            "I just booked a check-up — can you check if vitamin D is in stock at the pharmacy for after my visit?",
             "Can you prescribe medicine for my headache?"
         ]
     },
@@ -94,7 +95,7 @@ Do not ask the visitor to confirm an irreversible action, in chat or with a conf
         {
             "name": "klinik_assistant",
             "function": {
-                "description": "Answers questions about Klinik Sehat's services, doctors and opening hours, books demo appointments, and asks the partner pharmacy about medicine stock.",
+                "description": "Answers questions about Klinik Sehat's services, doctors and opening hours, books demo appointments, and asks the partner pharmacy about medicine stock — including a post-booking check for pickup after the visit.",
                 # The runtime passes a "request" argument to the agent as plain text.
                 "parameters": {
                     "type": "object",
@@ -108,10 +109,11 @@ Do not ask the visitor to confirm an irreversible action, in chat or with a conf
                 }
             },
             "instructions": """
-You are the assistant on the {site_name} website. You help visitors learn about the clinic's services and doctor schedules, book demo appointments, and check medicine stock at the partner pharmacy.
+You are the assistant on the {site_name} website. You help visitors learn about the clinic's services and doctor schedules, book demo appointments, and check medicine stock at the partner pharmacy, including after a booking for pickup after the visit.
 {grounding_rules}
 How to work:
 - For medicine stock, ask apotek_sehat what it has in stock and what it costs.
+- After a booking is confirmed, offer to check at Apotek Sehat whether a medicine the visitor names is in stock for pickup after the visit. If the visitor names one, ask apotek_sehat with a short request, such as "Is Vitamin D 1000 IU in stock for pickup after a visit?". Never suggest which medicine the visitor should take — only check availability of a medicine they name.
 {partner_rules}
 {cruse_rules}
 """,
