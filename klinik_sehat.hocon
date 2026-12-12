@@ -30,7 +30,7 @@
     # model, the runtime sends its placeholder "mock-1" to the visitor's provider.
     # It is a model on hosted Otari, the default router in agent-manifest.json.
     "llm_config": {
-        "model_name": "alibaba/qwen3.8-flash"
+        "model_name": "moonshotai/kimi-k3"
     },
 
     # Maximum model/tool round trips per agent invocation (runtime default 12).

@@ -6,6 +6,30 @@ and nothing on this page is medical advice. The assistant answers questions abou
 services and doctor schedules and makes demo appointment bookings. It cannot give
 medical advice, a diagnosis, a dosage or a treatment recommendation.
 
+**Live site:** https://klinik-sehat-qr2c.netlify.app/
+**Partner pharmacy (live):** https://apotek-sehat-53dg.netlify.app/
+**Demo video:** https://youtube.com/shorts/oBGp0nVLnRw
+**Devpost entry:** https://devpost.com/software/klinik-sehat-apotek-sehat
+
+## Try it as a judge (2 minutes)
+
+1. Open the live site above. The page itself (services, doctors, booking form,
+   stock partner link) works with no key at all.
+2. To talk to the assistant, expand **⚙ AI model settings** and connect your
+   own Otari or OpenRouter key, then select **Save and start**. The default
+   model is `moonshotai/kimi-k3`.
+3. **Do the same on the partner pharmacy** (https://apotek-sehat-53dg.netlify.app/):
+   each site keeps its own key per origin, so the cross-site call needs a key
+   connected on **both** sites in the same browser.
+4. Back on the clinic, ask exactly: **"Is paracetamol in stock at the pharmacy?"**
+   A consent card naming **Apotek Sehat** and the exact request appears; tap
+   **Allow** and the pharmacy's agent answers from its own live stock.
+5. Then book a demo appointment (in chat or with the page form — you get a
+   booking code such as `KS-0001`), and ask the assistant to check a medicine
+   you name at the pharmacy for pickup after your visit. That is the second
+   partner call, again behind a consent card. The assistant never suggests
+   which medicine to take.
+
 ## Run it locally
 
 From the `agentic-web` repository root (the spec repo the skill lives in):
@@ -37,6 +61,7 @@ A hosted site keeps the key in that site's own browser storage only.
 
 ## Network URL
 
+Live: https://klinik-sehat-qr2c.netlify.app/klinik_sehat.network.json
 Local: http://127.0.0.1:8080/klinik_sehat.network.json
 
 Other agent sites that call this site get no site tools, so their assistant
@@ -45,15 +70,19 @@ points to this site's page.
 ## Linked site
 
 This site calls the partner pharmacy **Apotek Sehat** to check medicine stock:
-local network URL http://localhost:8081/apotek_sehat (tool name `apotek_sehat`).
+live network URL https://apotek-sehat-53dg.netlify.app/apotek_sehat
+(tool name `apotek_sehat`); locally it is http://localhost:8081/apotek_sehat.
 A visitor who asks about medicine is shown a consent card naming Apotek Sehat
 and the exact request before anything is sent. A calling site's visitor also
 gets a card for each partner this network asks.
 
-Before hosting, replace the partner's local URL with its live https network URL
-in `klinik_sehat.hocon` (`tools` and `link_labels`), its origin in
-`agent-manifest.json` (`allowed_peers`), and the pharmacy bridge's `CALLERS`,
-then rebuild and re-run `check_partner.mjs` on the live URL.
+The two sites are hosted as two separate Netlify origins on purpose: partners
+on the same origin get no consent card, and the consent card is the point of
+the demo. If the live URLs ever change, update the partner URL in
+`klinik_sehat.hocon` (`tools` and `link_labels`), its origin in
+`agent-manifest.json` (`allowed_peers`) and in the pharmacy bridge's
+`CALLERS`, rebuild both networks, and re-run `check_partner.mjs` on the
+live URL.
 
 ## Files
 
@@ -81,7 +110,7 @@ then rebuild and re-run `check_partner.mjs` on the live URL.
 node --test "tests/*.test.mjs"
 ```
 
-22 tests: network validity, manifest/action match, shared-write callers, read
+23 tests: network validity, manifest/action match, shared-write callers, read
 content, slots, draft write, booking dialog (confirm/decline/refused/partner
 dialog/bundled forms), consent-card focus, page booking rules, booking look-up,
 cancellation, and an approved booking through the tool matching the page form.
