@@ -10,6 +10,7 @@ medical advice, a diagnosis, a dosage or a treatment recommendation.
 **Partner pharmacy (live):** https://apotek-sehat-53dg.netlify.app/
 **Demo video:** https://youtube.com/shorts/oBGp0nVLnRw
 **Devpost entry:** https://devpost.com/software/klinik-sehat-apotek-sehat
+**Agent Customs stamp:** Both agents hold a signed Agent Customs stamp: Klinik Sehat cleared 16/16 spec checks and Apotek Sehat 15/15, verified 14 Dec 2026. Stamp verification: [Klinik Sehat](https://montbaga.github.io/agent-customs/receipts/klinik-sehat-qr2c.netlify.app/klinik_sehat.json) · [Apotek Sehat](https://montbaga.github.io/agent-customs/receipts/apotek-sehat-53dg.netlify.app/apotek_sehat.json)
 
 ## Try it as a judge (2 minutes)
 
